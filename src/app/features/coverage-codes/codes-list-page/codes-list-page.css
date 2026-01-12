@@ -34,9 +34,18 @@
   border-top: none;
 }
 
+.row.head {
+  font-weight: 600;
+  background: rgba(0,0,0,0.02);
+}
+
 .cell {
   display: flex;
   align-items: center;
+}
+
+.cell.right {
+  justify-content: flex-end;
 }
 
 .code { font-weight: 700; }

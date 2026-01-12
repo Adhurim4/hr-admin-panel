@@ -18,6 +18,13 @@
 </div>
 
 <div class="list">
+  <div class="row head">
+    <div class="cell">Code</div>
+    <div class="cell">Description</div>
+    <div class="cell">Status</div>
+    <div class="cell right">Actions</div>
+  </div>
+
   <div class="row" *ngFor="let r of filteredCodes()">
     <div class="cell code">{{ r.code }}</div>
     <div class="cell desc">{{ r.description }}</div>
@@ -27,7 +34,7 @@
       </span>
     </div>
 
-    <div class="cell actions">
+    <div class="cell right">
       <button mat-button (click)="onEdit(r.id)">Edit</button>
       <button mat-button color="warn" (click)="onDelete(r.id)">Delete</button>
     </div>

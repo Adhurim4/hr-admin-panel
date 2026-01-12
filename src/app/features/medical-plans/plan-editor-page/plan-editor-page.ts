@@ -258,15 +258,7 @@ export class PlanEditorPage {
   }
 
   removeRateRow(index: number): void {
-    const row = this.rates.at(index);
-    const type = row.get('coverageType')!.value as CoverageKey;
-
     this.rates.removeAt(index);
-
-    const grp = this.coveragesGroup.get(type) as FormGroup | null;
-    if (grp) {
-      grp.patchValue({ employee: false, dependent: false }, { emitEvent: false });
-    }
 
     applyWaiverRule(this.coveragesGroup, this.rates, this.coverageOptions().map(o => o.key));
     const contribution = this.form.get('contribution')!.value as ContributionType;

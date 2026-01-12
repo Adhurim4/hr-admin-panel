@@ -1,59 +1,41 @@
-# HrAdminPanel
+# HR Admin Panel
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+Medical coverage and plan management system built with Angular 21.
 
-## Development server
+## Features
 
-To start a local development server, run:
+**Coverage Codes**
 
-```bash
-ng serve
-```
+- CRUD operations with status management
+- Real-time search filtering
+- Delete protection for codes in use
+- Unique code validation
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+**Medical Plans**
 
-## Code scaffolding
+- Full plan lifecycle management
+- Employee and dependent coverage configuration
+- Multiple contribution types (Ch. 44, Ch. 44-GSHP, Ch. 78, None)
+- District dollar and percentage synchronization
+- Assignment tracking with delete protection
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+**Business Logic**
 
-```bash
-ng generate component component-name
-```
+- Waiver plan disables other options
+- Self-insured sets district to 100%
+- Contribution type controls field availability
+- Inactive plans are read-only
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Technical Details
 
-```bash
-ng generate --help
-```
+Built with standalone components, signals for state, OnPush detection, and reactive forms. Uses service-based stores with localStorage persistence and async validators for uniqueness checks. Tested with Vitest.
 
-## Building
+**Stack:** Angular 21, TypeScript 5.9, Material 21, RxJS 7.8
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Testing
 
 ```bash
-ng test
+npm test
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Unit tests include component initialization, form validation, business rule verification, and event emission testing.
