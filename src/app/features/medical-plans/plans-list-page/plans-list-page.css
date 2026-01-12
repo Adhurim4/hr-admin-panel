@@ -1,0 +1,85 @@
+.page {
+  display: grid;
+  gap: 14px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sub {
+  margin-top: -6px;
+  opacity: 0.75;
+}
+
+.search-container {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.table {
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 160px 1.2fr 130px 1.4fr 190px;
+  gap: 12px;
+  padding: 12px 14px;
+  align-items: center;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+
+.row.head {
+  border-top: none;
+  background: rgba(0,0,0,0.03);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.code {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.name, .summary {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.right {
+  justify-content: flex-end;
+}
+
+.actions {
+  gap: 6px;
+}
+
+.pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 128, 0, 0.12);
+  font-size: 13px;
+}
+
+.pill.inactive {
+  background: rgba(255, 0, 0, 0.10);
+}
+
+.empty {
+  padding: 18px 14px;
+  opacity: 0.7;
+}

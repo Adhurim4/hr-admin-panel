@@ -1,0 +1,52 @@
+<div class="page">
+  <div class="header">
+    <div>
+      <h1>Medical Plans</h1>
+      <p class="sub">Manage plan setup, coverages, and contribution configuration.</p>
+    </div>
+
+    <button mat-raised-button color="primary" (click)="onAdd()">
+      Add Plan
+    </button>
+  </div>
+
+  <div class="search-container">
+    <app-search-input
+      label="Search plans"
+      placeholder="Search by plan code or name..."
+      (searchChange)="onSearchChange($event)"
+    />
+  </div>
+
+  <div class="table">
+    <div class="row head">
+      <div class="cell">Plan Code</div>
+      <div class="cell">Plan Name</div>
+      <div class="cell">Status</div>
+      <div class="cell">Coverage Summary</div>
+      <div class="cell right">Actions</div>
+    </div>
+
+    <div class="row" *ngFor="let r of filteredPlans()">
+      <div class="cell code">{{ r.planCode }}</div>
+      <div class="cell name">{{ r.planName }}</div>
+
+      <div class="cell">
+        <span class="pill" [class.inactive]="!r.active">
+          {{ r.active ? 'Active' : 'Inactive' }}
+        </span>
+      </div>
+
+      <div class="cell summary">{{ store.coverageSummary(r) }}</div>
+
+      <div class="cell actions right">
+        <button mat-button (click)="onEdit(r.id)">Edit</button>
+        <button mat-button color="warn" (click)="onDelete(r.id)">Delete</button>
+      </div>
+    </div>
+
+    <div class="empty" *ngIf="filteredPlans().length === 0">
+      No medical plans found.
+    </div>
+  </div>
+</div>

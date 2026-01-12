@@ -1,0 +1,35 @@
+<div class="header">
+  <div>
+    <h1>Medical Coverage Codes</h1>
+    <p class="sub">Manage reference codes used by Medical Plans.</p>
+  </div>
+ 
+  <button mat-raised-button color="primary" (click)="onAdd()">
+    Add Code
+  </button>
+</div>
+ 
+<div class="search-container">
+  <app-search-input
+    label="Search codes"
+    placeholder="Search by code or description..."
+    (searchChange)="onSearchChange($event)"
+  />
+</div>
+
+<div class="list">
+  <div class="row" *ngFor="let r of filteredCodes()">
+    <div class="cell code">{{ r.code }}</div>
+    <div class="cell desc">{{ r.description }}</div>
+    <div class="cell status">
+      <span class="pill" [class.inactive]="!r.active">
+        {{ r.active ? 'Active' : 'Inactive' }}
+      </span>
+    </div>
+
+    <div class="cell actions">
+      <button mat-button (click)="onEdit(r.id)">Edit</button>
+      <button mat-button color="warn" (click)="onDelete(r.id)">Delete</button>
+    </div>
+  </div>
+</div>

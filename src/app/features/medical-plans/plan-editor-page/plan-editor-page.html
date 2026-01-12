@@ -1,0 +1,136 @@
+ <mat-card class="card">
+  <mat-card-title>{{ isEdit ? 'Edit Medical Plan' : 'Add Medical Plan' }}</mat-card-title>
+
+  <mat-card-content>
+    <form class="form" [formGroup]="form" (ngSubmit)="onSave()">
+>
+      <h3 class="section-title">Plan Details</h3>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Plan Code</mat-label>
+        <input matInput formControlName="planCode" placeholder="e.g. STD-MM" />
+        <mat-error *ngIf="form.get('planCode')?.hasError('required')">Plan Code is required.</mat-error>
+        <mat-error *ngIf="form.get('planCode')?.hasError('planCodeTaken')">Plan Code must be unique.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Plan Name</mat-label>
+        <input matInput formControlName="planName" placeholder="Plan name" />
+        <mat-error *ngIf="form.get('planName')?.hasError('required')">Plan Name is required.</mat-error>
+      </mat-form-field>
+
+      <mat-checkbox formControlName="active">Active Plan</mat-checkbox>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Assigned Employees</mat-label>
+        <input matInput type="number" formControlName="assignedEmployees" min="0" placeholder="0" />
+        <mat-hint>Number of employees assigned to this plan (0 = can be deleted)</mat-hint>
+        <mat-error *ngIf="form.get('assignedEmployees')?.hasError('min')">Must be 0 or greater.</mat-error>
+      </mat-form-field>
+
+      <h3 class="section-title">Coverage Configuration</h3>
+
+      <div class="coverage-table" formGroupName="coverages">
+        <div class="coverage-head">
+          <div>Coverage</div>
+          <div class="center">Employee</div>
+          <div class="center">Dependent</div>
+        </div>
+
+        <div class="coverage-row" *ngFor="let o of coverageOptions()" [formGroupName]="o.key">
+          <div class="cov-name">{{ o.label }}</div>
+          <div class="center">
+            <mat-checkbox formControlName="employee"></mat-checkbox>
+          </div>
+          <div class="center">
+            <mat-checkbox formControlName="dependent"></mat-checkbox>
+          </div>
+        </div>
+
+        <div class="error" *ngIf="coveragesGroup.hasError('noCoverageSelected') && coveragesGroup.touched">
+          Select at least one coverage (employee or dependent).
+        </div>
+      </div>
+
+      <h3 class="section-title">Plan Contribution</h3>
+
+      <mat-radio-group formControlName="contribution" class="radio">
+        <mat-radio-button value="CH44">Ch. 44</mat-radio-button>
+        <mat-radio-button value="CH44_GSHP">Ch. 44-GSHP</mat-radio-button>
+        <mat-radio-button value="CH78">Ch. 78</mat-radio-button>
+        <mat-radio-button value="NONE">None</mat-radio-button>
+      </mat-radio-group>
+
+      <h3 class="section-title">Coverage Rates</h3>
+
+      <div class="rate-add">
+        <mat-form-field appearance="outline" class="rate-type">
+          <mat-label>Add coverage rate</mat-label>
+          <mat-select [formControl]="addRateTypeCtrl">
+            <mat-option value="">--</mat-option>
+            <mat-option *ngFor="let t of availableRateTypes()" [value]="t">{{ t }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <button mat-raised-button type="button" (click)="addRateFromUI()" [disabled]="!addRateTypeCtrl.value">
+          + Add rate row
+        </button>
+      </div>
+
+      <div class="rates-header">
+        <div>Type</div>
+        <div>Rate (Monthly)</div>
+        <div>Projected</div>
+        <div>District $</div>
+        <div>District %</div>
+        <div class="right">Remove</div>
+      </div>
+
+      <div formArrayName="rates">
+        <div class="rates-row" *ngFor="let row of rates.controls; let i = index" [formGroupName]="i">
+          <div class="cell type">{{ row.get('coverageType')?.value }}</div>
+
+          <mat-form-field appearance="outline" class="cell">
+            <mat-label>Rate</mat-label>
+            <input matInput type="number" formControlName="rate" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="cell">
+            <mat-label>Projected</mat-label>
+            <input matInput type="number" formControlName="projectedRate" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="cell">
+            <mat-label>$</mat-label>
+            <input matInput type="number" formControlName="districtDollar" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="cell">
+            <mat-label>%</mat-label>
+            <input matInput type="number" formControlName="districtPercent" />
+          </mat-form-field>
+
+          <div class="cell right">
+            <button mat-button color="warn" type="button" (click)="removeRateRow(i)">Remove</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button mat-button type="button" (click)="onCancel()" [disabled]="isSaving()">
+          Cancel
+        </button>
+        <button 
+          mat-raised-button 
+          color="primary" 
+          type="submit" 
+          [disabled]="form.invalid || form.pending || isSaving()"
+        >
+          <mat-spinner *ngIf="isSaving()" diameter="20" style="display: inline-block; margin-right: 8px;"></mat-spinner>
+          {{ isSaving() ? 'Saving...' : 'Save' }}
+        </button>
+      </div>
+
+    </form>
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,47 @@
+ .card { max-width: 1200px; }
+
+.form { display: grid; gap: 12px; margin-top: 12px; }
+
+.full { width: 100%; }
+
+.section-title { margin: 10px 0 0; font-size: 14px; opacity: 0.85; }
+
+.radio { display: grid; gap: 8px; }
+
+.error { color: #c62828; font-size: 13px; margin-top: 6px; }
+
+.coverage-table { border: 1px solid rgba(0,0,0,0.08); border-radius: 10px; overflow: hidden; }
+.coverage-head, .coverage-row {
+  display: grid;
+  grid-template-columns: 1fr 140px 140px;
+  gap: 10px;
+  padding: 10px 12px;
+  align-items: center;
+}
+.coverage-head { background: rgba(0,0,0,0.03); font-weight: 700; }
+.coverage-row { border-top: 1px solid rgba(0,0,0,0.06); }
+.center { display: flex; justify-content: center; }
+.cov-name { font-weight: 600; }
+
+.rate-add { display: flex; align-items: center; gap: 10px; }
+.rate-type { width: 260px; }
+
+.rates-header, .rates-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 140px 140px 140px 140px 120px;
+  gap: 10px;
+  align-items: center;
+}
+.rates-header {
+  font-weight: 700;
+  background: rgba(0,0,0,0.03);
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+.rates-row { padding: 6px 12px; }
+
+.cell { width: 100%; }
+.type { font-weight: 700; }
+.right { display: flex; justify-content: flex-end; }
+
+.actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }

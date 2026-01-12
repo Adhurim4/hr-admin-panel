@@ -1,0 +1,20 @@
+.intro {
+  opacity: 0.85;
+  margin-bottom: 16px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  padding: 8px;
+}
+
+.big-number {
+  font-size: 36px;
+  font-weight: 700;
+  margin-top: 8px;
+}
