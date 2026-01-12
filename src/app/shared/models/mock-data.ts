@@ -21,13 +21,12 @@ export const MOCK_MEDICAL_PLANS: MedicalPlan[] = [
     planName: 'Basic Major Medical',
     active: true,
     coverages: [
-  { type: 'MM', employee: true, dependent: false },
-  { type: 'RX', employee: true, dependent: false },
-],
-rates: [], 
+      { type: 'MM', employee: true, dependent: false },
+      { type: 'RX', employee: true, dependent: false },
+    ],
+    rates: [], 
     contribution: 'CH44',
     assignedEmployees: 42,
-   
   },
   {
     id: 'P2',
@@ -35,13 +34,13 @@ rates: [],
     planName: 'Standard Medical Plan',
     active: true,
     coverages: [
-  { type: 'MM', employee: true, dependent: false },
-  { type: 'RX', employee: true, dependent: false },
-],
-rates: [],
+      { type: 'MM', employee: true, dependent: true },
+      { type: 'HSP', employee: true, dependent: false },
+      { type: 'RX', employee: true, dependent: true },
+    ],
+    rates: [],
     contribution: 'CH44_GSHP',
     assignedEmployees: 128,
-    
   },
   {
     id: 'P3',
@@ -49,13 +48,15 @@ rates: [],
     planName: 'Premium Medical Plan',
     active: true,
     coverages: [
-  { type: 'MM', employee: true, dependent: false },
-  { type: 'RX', employee: true, dependent: false },
-],
-rates: [],
+      { type: 'MM', employee: true, dependent: true },
+      { type: 'HSP', employee: true, dependent: true },
+      { type: 'RX', employee: true, dependent: true },
+      { type: 'DEN', employee: true, dependent: true },
+      { type: 'VIS', employee: true, dependent: true },
+    ],
+    rates: [],
     contribution: 'CH78',
     assignedEmployees: 86,
-    
   },
   {
     id: 'P4',
@@ -63,96 +64,88 @@ rates: [],
     planName: 'Full Health Coverage',
     active: true,
     coverages: [
-  { type: 'MM', employee: true, dependent: false },
-  { type: 'RX', employee: true, dependent: false },
-],
-rates: [],
+      { type: 'MM', employee: true, dependent: true },
+      { type: 'HSP', employee: true, dependent: true },
+      { type: 'RX', employee: true, dependent: true },
+      { type: 'DEN', employee: true, dependent: true },
+      { type: 'VIS', employee: true, dependent: true },
+      { type: 'OTH', employee: true, dependent: false },
+    ],
+    rates: [],
     contribution: 'CH78',
     assignedEmployees: 64,
-     
   },
   {
     id: 'P5',
     planCode: 'DENTAL-ONLY',
     planName: 'Dental Only Plan',
     active: true,
-   coverages: [
-  { type: 'MM', employee: true, dependent: false },
-  { type: 'RX', employee: true, dependent: false },
-],
-rates: [],
+    coverages: [
+      { type: 'DEN', employee: true, dependent: true },
+    ],
+    rates: [],
     contribution: 'NONE',
     assignedEmployees: 19,
-    
   },
   {
     id: 'P6',
     planCode: 'VISION-ONLY',
     planName: 'Vision Only Plan',
     active: true,
-     coverages: [
-  { type: 'MM', employee: true, dependent: false },
-  { type: 'RX', employee: true, dependent: false },
-],
-rates: [],
+    coverages: [
+      { type: 'VIS', employee: true, dependent: false },
+    ],
+    rates: [],
     contribution: 'NONE',
     assignedEmployees: 11,
-    
   },
   {
     id: 'P7',
     planCode: 'WAIVER-EMP',
     planName: 'Employee Waiver Plan',
     active: true,
-      coverages: [
-  { type: 'MM', employee: true, dependent: false },
-  { type: 'RX', employee: true, dependent: false },
-],
-rates: [],
+    coverages: [
+      { type: 'WVR', employee: true, dependent: false },
+    ],
+    rates: [],
     contribution: 'NONE',
     assignedEmployees: 210,
-     
   },
   {
     id: 'P8',
     planCode: 'SELF-INS',
     planName: 'Self Insured Medical',
     active: true,
-       coverages: [
-  { type: 'MM', employee: true, dependent: false },
-  { type: 'RX', employee: true, dependent: false },
-],
-rates: [],
+    coverages: [
+      { type: 'SI', employee: true, dependent: true },
+      { type: 'RX', employee: true, dependent: false },
+    ],
+    rates: [],
     contribution: 'CH44',
     assignedEmployees: 37,
-   
   },
   {
     id: 'P9',
     planCode: 'OLD-MM',
     planName: 'Legacy Medical Plan',
     active: false,
-      coverages: [
-  { type: 'MM', employee: true, dependent: false },
-  { type: 'RX', employee: true, dependent: false },
-],
-rates: [],
+    coverages: [
+      { type: 'MM', employee: true, dependent: false },
+    ],
+    rates: [],
     contribution: 'CH44',
     assignedEmployees: 0,
-    
   },
   {
     id: 'P10',
     planCode: 'RETIREE',
     planName: 'Retiree Medical Plan',
     active: false,
-      coverages: [
-  { type: 'MM', employee: true, dependent: false },
-  { type: 'RX', employee: true, dependent: false },
-],
-rates: [],
+    coverages: [
+      { type: 'MM', employee: false, dependent: true },
+    ],
+    rates: [],
     contribution: 'NONE',
     assignedEmployees: 0,
-     
   },
 ];
